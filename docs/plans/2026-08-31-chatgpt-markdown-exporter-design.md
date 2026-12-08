@@ -184,6 +184,12 @@ Source modules are bundled into the files loaded by Chrome.
   JSON in place. Append other component API results once per affected message;
   do not infer component pairing from record order or DOM mounting.
 - Missing required body or citation source data still fails explicitly.
+- Preserve dynamic rich-display blocks (templates and content interpolation)
+  from raw parts as literal fenced DSL at the corresponding body position.
+  Match surrounding prose across API punctuation escaping, links and inline
+  sources to replace the incomplete fallback section. Fence only the original
+  DSL block ranges; retain source markers outside the fence. Do not evaluate expressions or
+  reconstruct tables/graphics from the DSL, and do not depend on mounted DOM.
 - Accept only the selected, ordered messages.
 - Render deterministic Markdown with no network activity.
 - Re-number and deduplicate citations after message filtering.

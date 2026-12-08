@@ -1,4 +1,5 @@
 import { createCitationToken } from "./markdown";
+import { preserveRawDslBlocks } from "./dil-raw-blocks";
 import type { CitationSource } from "./types";
 
 interface DilSource {
@@ -230,7 +231,7 @@ export function dilMarkdown(
     })}\n\n`;
   };
   const withComponents = transformProse(
-    dil.fallbackMarkdown,
+    preserveRawDslBlocks(dil.fallbackMarkdown, rawParts),
     (prose) =>
       prose.replace(
         /\uE200([^\uE201]*)\uE201/gu,
